@@ -25,7 +25,7 @@ if [ "${1:-}" = --source ]; then
   case "$pw" in ""|*[!A-Za-z0-9_.,:@%+=-]*) echo "--password may only contain letters, digits and _.,:@%+=-" >&2; exit 1 ;; esac
   case "$timeout" in ""|*[!0-9]*|0) echo "--grub-timeout must be an integer >= 1 (0 stalls the menu)" >&2; exit 1 ;; esac
   command -v xorriso >/dev/null || { echo "xorriso not found" >&2; exit 1; }
-  src="$("$here/download.sh" --source agama-devel $ver | tail -n1)"
+  src="$("$here/download.sh" --source agama-devel "$ver" | tail -n1)"
   name="$(basename "$src")"
   ver="$(sed -E 's/.*SUSE_SLE_([0-9.]+[0-9])-Build.*/\1/' <<<"$name")"
   build="$(sed -E 's/.*-Build([0-9.]+)\.iso/\1/' <<<"$name")"
